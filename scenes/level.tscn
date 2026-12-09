@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://dxpde68yrevov"]
+
+[ext_resource type="PackedScene" uid="uid://b035fodg8tfp7" path="res://scenes/player.tscn" id="1_2q6dc"]
+
+[node name="level" type="Node2D"]
+
+[node name="player" parent="." instance=ExtResource("1_2q6dc")]
+position = Vector2(226, 125)
+
+[node name="projectileFactory" type="Node2D" parent="."]

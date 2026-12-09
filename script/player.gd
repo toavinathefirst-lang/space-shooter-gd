@@ -6,6 +6,7 @@ const ROTATION_ACCEL_FACTOR := 0.1
 #var nombre : int = 20 #ici sa dit que nombre est de type int pour ainsi faciliter le code
 var direction := Vector2.ZERO #le moteur ve deduire que le type il doit avoir dans directioon
                                #donc ici direction est un Vector2
+@export var projectileScene :PackedScene
 var last_direction:=Vector2.ZERO
 func _ready() -> void:
 	pass
@@ -15,6 +16,13 @@ func _input(event: InputEvent) -> void:
 	)#recuperer dans quel direction le joueur se pointe
 	if direction != Vector2.ZERO:
 		last_direction = direction
+	fire_ball_input(event)
+func fire_ball_input(event:InputEvent):
+	if event.is_action_pressed("fire"):
+		fire()
+func fire():
+	var projectile = projectileScene.instantiate()
+	add_child(projectile)
 func _physics_process(delta: float) -> void:
 	move()
 	rotate_toward_mouse()
