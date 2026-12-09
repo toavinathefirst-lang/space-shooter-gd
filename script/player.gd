@@ -1,5 +1,5 @@
 extends CharacterBody2D
-
+class_name  Player
 @export var projectileScene :PackedScene
 
 var  speed:float = 0.0
@@ -52,3 +52,5 @@ func rotate_toward_mouse():
 	var mouse_pos = get_global_mouse_position()
 	var angle:=global_position.angle_to_point(mouse_pos)
 	rotation=lerp_angle(rotation,angle, ROTATION_ACCEL_FACTOR)
+func destroy():
+	queue_free()

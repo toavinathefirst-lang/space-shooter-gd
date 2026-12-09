@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://dxpde68yrevov"]
+[gd_scene load_steps=4 format=3 uid="uid://dxpde68yrevov"]
 
 [ext_resource type="PackedScene" uid="uid://b035fodg8tfp7" path="res://scenes/player.tscn" id="1_2q6dc"]
 [ext_resource type="Script" uid="uid://cros81rdsm1c6" path="res://script/level.gd" id="1_w7c3h"]
+[ext_resource type="PackedScene" uid="uid://l8r7p26iahqy" path="res://scenes/asteroide.tscn" id="3_w8frs"]
 
 [node name="level" type="Node2D"]
 
@@ -10,5 +11,8 @@ position = Vector2(226, 125)
 
 [node name="projectileFactory" type="Node2D" parent="."]
 script = ExtResource("1_w7c3h")
+
+[node name="asteroide" parent="." instance=ExtResource("3_w8frs")]
+position = Vector2(93, 95)
 
 [connection signal="projectile_fired" from="player" to="projectileFactory" method="spawnProjectile"]
