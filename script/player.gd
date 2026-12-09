@@ -12,3 +12,9 @@ func _input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	velocity = direction*SPEED
 	move_and_slide()
+	print(velocity)
+	
+	#rotate the shipt
+	var mouse_pos = get_global_mouse_position()
+	var angle:=global_position.angle_to_point(mouse_pos)
+	rotation=angle
