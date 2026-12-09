@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://bxuu8b7ofsdfa"]
+
+[node name="asteroid" type="Node2D"]

@@ -6,7 +6,7 @@
 
 [node name="player" type="CharacterBody2D"]
 z_index = 1
-scale = Vector2(2, 2)
+scale = Vector2(1.5, 1.5)
 script = ExtResource("1_g2els")
 projectileScene = ExtResource("2_qhqgy")
 
