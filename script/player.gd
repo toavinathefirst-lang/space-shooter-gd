@@ -1,6 +1,8 @@
 extends CharacterBody2D
 var  speed:float = 0.0
 const MAX_SPEED = 200.0
+const ACCEL_FACTOR := 0.1
+const ROTATION_ACCEL_FACTOR := 0.1
 #var nombre : int = 20 #ici sa dit que nombre est de type int pour ainsi faciliter le code
 var direction := Vector2.ZERO #le moteur ve deduire que le type il doit avoir dans directioon
                                #donc ici direction est un Vector2
@@ -14,15 +16,18 @@ func _input(event: InputEvent) -> void:
 	if direction != Vector2.ZERO:
 		last_direction = direction
 func _physics_process(delta: float) -> void:
-	#move the ship
-	if direction ==Vector2.ZERO:
-		speed = lerp(speed,0.0,0.1)
-	else:
-		speed = lerp(speed,MAX_SPEED,0.1)
+	move()
+	rotate_toward_mouse()
+func move():
+		#move the ship
+		if direction ==Vector2.ZERO:
+			speed = lerp(speed,0.0, ACCEL_FACTOR)
+		else:
+			speed = lerp(speed,MAX_SPEED, ACCEL_FACTOR)
 	
-	velocity = last_direction*speed
-	move_and_slide()
-	#rotate the shipt
+		velocity = last_direction*speed
+		move_and_slide()
+func rotate_toward_mouse():
 	var mouse_pos = get_global_mouse_position()
 	var angle:=global_position.angle_to_point(mouse_pos)
-	rotation=lerp_angle(rotation,angle,0.1)
+	rotation=lerp_angle(rotation,angle, ROTATION_ACCEL_FACTOR)
