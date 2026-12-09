@@ -27,6 +27,9 @@ func fire_ball_input(event:InputEvent):
 		fire()
 func fire():
 	var projectile = projectileScene.instantiate()
+	projectile.position = global_position
+	projectile.rotation = global_rotation
+	#position:par rapport au noued parant#position par rapport a l origini du monde
 	#var projectile_factory = get_parent().get_node("projectileFactory")
 	#ne pas faire sinon dependance forte
 	#projectile_factory.add_child(projectile)

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://b6tluypscggs2" path="res://scenes/projectile.tscn" id="2_qhqgy"]
 
 [node name="player" type="CharacterBody2D"]
+z_index = 1
 scale = Vector2(2, 2)
 script = ExtResource("1_g2els")
 projectileScene = ExtResource("2_qhqgy")
