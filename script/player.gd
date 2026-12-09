@@ -9,4 +9,6 @@ func _input(event: InputEvent) -> void:
 	direction = Input.get_vector(
 		"move_left","move_right","move_up","move_down"
 	)#recuperer dans quel direction le joueur se pointe
-	print(direction)
+func _physics_process(delta: float) -> void:
+	velocity = direction*SPEED
+	move_and_slide()
