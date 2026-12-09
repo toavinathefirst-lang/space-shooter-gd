@@ -25,4 +25,4 @@ func _physics_process(delta: float) -> void:
 	#rotate the shipt
 	var mouse_pos = get_global_mouse_position()
 	var angle:=global_position.angle_to_point(mouse_pos)
-	rotation=angle
+	rotation=lerp_angle(rotation,angle,0.1)
