@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://b035fodg8tfp7"]
+
+[ext_resource type="Texture2D" uid="uid://5fcghcnypyc5" path="res://assets/Ship.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://xs8t338tyt2v" path="res://script/player.gd" id="1_g2els"]
+
+[node name="player" type="CharacterBody2D"]
+scale = Vector2(2, 2)
+script = ExtResource("1_g2els")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_3vyb7")
