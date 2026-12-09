@@ -11,4 +11,4 @@ position = Vector2(226, 125)
 [node name="projectileFactory" type="Node2D" parent="."]
 script = ExtResource("1_w7c3h")
 
-[connection signal="projectile_fired" from="player" to="." method="spawnProjectile"]
+[connection signal="projectile_fired" from="player" to="projectileFactory" method="spawnProjectile"]
