@@ -1,6 +1,7 @@
 extends CharacterBody2D
 class_name  Player
 @export var projectileScene :PackedScene
+@onready var sprite_2d: Sprite2D = $Sprite2D
 
 var  speed:float = 0.0
 const MAX_SPEED = 200.0
@@ -40,6 +41,11 @@ func fire():
 func _physics_process(delta: float) -> void:
 	move()
 	rotate_toward_mouse()
+	keep_on_screen()
+func keep_on_screen():
+	var size := sprite_2d.get_rect().size *sprite_2d.global_scale.abs()
+	var margin = Vector2.ONE*maxf(size.x,size.y)/2.0
+	global_position = global_position.clamp(margin,get_viewport_rect().size-margin)
 func move():
 		#move the ship
 		if direction ==Vector2.ZERO:

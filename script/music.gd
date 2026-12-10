@@ -3,14 +3,17 @@ class_name MusicManager
 
 const BUS_NAME := "Musique"
 
-@export var score_step := 40    
+@export var score_step := 40   
+@export var step_increase := 5 
+@export var max_level := 5  
 @export var tempo_step := 0.06    
 @export var max_tempo := 1.3
 
 var _shift: AudioEffectPitchShift
 var _filter: AudioEffectLowPassFilter
 var _level := 0
-
+@onready var _interval := score_step
+@onready var _next_score := score_step
 func _ready() -> void:
 	var idx := AudioServer.get_bus_index(BUS_NAME)
 	if idx == -1: 
@@ -26,10 +29,12 @@ func _ready() -> void:
 	_filter.cutoff_hz = 3000.0
 
 func set_score(score: int) -> void:
-	var new_level := int(score / float(score_step))
-	if new_level == _level:
+	if _level >= max_level or score < _next_score:
 		return
-	_level = new_level
+	_level += 1
+	_interval += step_increase
+	_next_score += _interval
+
 	var tempo := minf(1.0 + _level * tempo_step, max_tempo)
 	var cutoff := minf(3000.0 + _level * 3000.0, 20000.0)
 

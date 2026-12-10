@@ -48,8 +48,6 @@ func _on_player_died() -> void:
 	music.stop()
 	son.play_sound(son.SOUND.DEATH)
 	await son.finished
-	son.play_sound(son.SOUND.MENU)
-	await son.finished
 	if not retrying:
 		son.play_sound(son.SOUND.MENU)
 func _on_player_projectile_fired(_projectile) -> void:
