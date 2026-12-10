@@ -13,6 +13,7 @@ var direction := Vector2.ZERO #le moteur ve deduire que le type il doit avoir da
 var last_direction:=Vector2.ZERO
 signal  projectile_fired(projectile)
 
+signal died
 func _ready() -> void:
 	pass
 func _input(event: InputEvent) -> void:
@@ -54,3 +55,4 @@ func rotate_toward_mouse():
 	rotation=lerp_angle(rotation,angle, ROTATION_ACCEL_FACTOR)
 func destroy():
 	queue_free()
+	died.emit()

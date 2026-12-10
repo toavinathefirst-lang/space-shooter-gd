@@ -7,9 +7,9 @@ class_name Level
 @onready var border_rect = %borderRect
 @onready var asteroids_list: Node2D = %asteroidsList
 @onready var spawn_timer: Timer = $asteroidsList/spawnTimer
-@onready var hud: Node = $hud
+@onready var hud: HUD = $hud
 
-signal score_incremented(score)
+var gameOver = false
 
 @onready var screen_size: Vector2 = get_viewport_rect().size
 var  MIN_SPEED_TIMER = 0.1
@@ -27,8 +27,16 @@ var border_rect
 func _ready() :
 	border_rect = %borderRect
 """
+var score 
+@onready var player: Player = $player
+func _on_player_died() -> void:
+	gameOver = true
+	spawn_timer.stop() # arrête le score et les nouveaux astéroïdes
+	hud.show_game_over()
 func _ready() -> void:
+	score=0
 	spawn_timer.wait_time = MAX_SPEED_TIMER
+	player.died.connect(_on_player_died)
 func spawn_asteroid_on_border():
 	var screen_senter = screen_size/2.0
 	var angle = deg_to_rad(randf_range(0.0,360.0))
@@ -79,12 +87,11 @@ func on_asteroid_destroyed(asteroid:Asteroid):
 			spawnAsteroid(asteroid.global_position,
 			direction_explode,asteroid.size-1)
 
-var score = 0
 func _on_spawn_timer_timeout() -> void:
-	score_incremented.emit(score)
+	if gameOver:
+		return
+	hud.update_score(score)
 	spawn_asteroid_on_border()
 	score += 1
-
 	if score % 10 == 0:
 		spawn_timer.wait_time = maxf(spawn_timer.wait_time - 0.2, MIN_SPEED_TIMER)
-	

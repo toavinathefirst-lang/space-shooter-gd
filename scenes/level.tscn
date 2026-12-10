@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://dxpde68yrevov"]
+[gd_scene load_steps=8 format=3 uid="uid://dxpde68yrevov"]
 
 [ext_resource type="PackedScene" uid="uid://b035fodg8tfp7" path="res://scenes/player.tscn" id="1_2q6dc"]
 [ext_resource type="Script" uid="uid://dgdxjl7rb5pqj" path="res://script/level.gd" id="1_w7c3h"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://cros81rdsm1c6" path="res://script/projectileFactory.gd" id="4_mx8sn"]
 [ext_resource type="PackedScene" uid="uid://cp1y2sbwwn1v7" path="res://scenes/hud.tscn" id="5_ppgk2"]
 [ext_resource type="Texture2D" uid="uid://cy2w4lfi4s5xx" path="res://assets/Background.png" id="6_2r41h"]
+[ext_resource type="AudioStream" uid="uid://8tw4bx2r2yem" path="res://assets/space-shooter-theme_by_matthewpablo.mp3" id="7_klq6b"]
 
 [node name="level" type="Node2D"]
 script = ExtResource("1_w7c3h")
@@ -48,6 +49,12 @@ z_index = -2
 position = Vector2(239, 135)
 texture = ExtResource("6_2r41h")
 
-[connection signal="score_incremented" from="." to="hud" method="_on_level_score_incremented"]
+[node name="music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_klq6b")
+volume_db = -4.712
+autoplay = true
+
+[node name="son" type="AudioStreamPlayer" parent="."]
+
 [connection signal="projectile_fired" from="player" to="projectileFactory" method="spawnProjectile"]
 [connection signal="timeout" from="asteroidsList/spawnTimer" to="." method="_on_spawn_timer_timeout"]
