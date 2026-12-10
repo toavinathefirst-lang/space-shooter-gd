@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://dxpde68yrevov"]
+[gd_scene load_steps=14 format=3 uid="uid://dxpde68yrevov"]
 
 [ext_resource type="PackedScene" uid="uid://b035fodg8tfp7" path="res://scenes/player.tscn" id="1_2q6dc"]
 [ext_resource type="Script" uid="uid://dgdxjl7rb5pqj" path="res://script/level.gd" id="1_w7c3h"]
@@ -7,6 +7,12 @@
 [ext_resource type="PackedScene" uid="uid://cp1y2sbwwn1v7" path="res://scenes/hud.tscn" id="5_ppgk2"]
 [ext_resource type="Texture2D" uid="uid://cy2w4lfi4s5xx" path="res://assets/Background.png" id="6_2r41h"]
 [ext_resource type="AudioStream" uid="uid://8tw4bx2r2yem" path="res://assets/space-shooter-theme_by_matthewpablo.mp3" id="7_klq6b"]
+[ext_resource type="Script" uid="uid://enrlk2gq331s" path="res://script/soundManager.gd" id="8_b121j"]
+[ext_resource type="AudioStream" uid="uid://dlepnvg7ct86t" path="res://assets/gun shot.wav" id="9_8c41q"]
+[ext_resource type="AudioStream" uid="uid://o7xl6n04uqvn" path="res://assets/let's get it on song.mp3" id="10_olg7q"]
+[ext_resource type="AudioStream" uid="uid://b6dnp5qpinbqk" path="res://assets/death.mp3" id="11_t1rx8"]
+[ext_resource type="AudioStream" uid="uid://h5suhxkl5ge1" path="res://assets/menu_sound_effect.mp3" id="12_8iemx"]
+[ext_resource type="AudioStream" uid="uid://cgqtis2xa8l0l" path="res://assets/menu_select.mp3" id="13_64w2a"]
 
 [node name="level" type="Node2D"]
 script = ExtResource("1_w7c3h")
@@ -51,10 +57,14 @@ texture = ExtResource("6_2r41h")
 
 [node name="music" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("7_klq6b")
-volume_db = -4.712
-autoplay = true
+volume_db = -13.999
 
 [node name="son" type="AudioStreamPlayer" parent="."]
+volume_db = -20.0
+script = ExtResource("8_b121j")
+soundArray = Array[AudioStream]([ExtResource("9_8c41q"), ExtResource("10_olg7q"), ExtResource("11_t1rx8"), ExtResource("12_8iemx"), ExtResource("13_64w2a")])
+menu_volume = 0.1
+select_menu_volume = null
 
 [connection signal="projectile_fired" from="player" to="projectileFactory" method="spawnProjectile"]
 [connection signal="timeout" from="asteroidsList/spawnTimer" to="." method="_on_spawn_timer_timeout"]

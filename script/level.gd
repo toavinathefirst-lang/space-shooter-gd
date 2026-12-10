@@ -8,6 +8,10 @@ class_name Level
 @onready var asteroids_list: Node2D = %asteroidsList
 @onready var spawn_timer: Timer = $asteroidsList/spawnTimer
 @onready var hud: HUD = $hud
+@onready var player: Player = $player
+@onready var music: AudioStreamPlayer = $music
+@onready var son: SoundManager = $son
+
 
 var gameOver = false
 
@@ -28,15 +32,37 @@ func _ready() :
 	border_rect = %borderRect
 """
 var score 
-@onready var player: Player = $player
+var retrying = false
+
+func _on_retry_requested() -> void:
+	if retrying: # évite les doubles clics
+		return
+	retrying = true
+	son.play_sound(son.SOUND.SELECT_MENU)
+	await son.finished
+	get_tree().reload_current_scene()
 func _on_player_died() -> void:
 	gameOver = true
 	spawn_timer.stop() # arrête le score et les nouveaux astéroïdes
 	hud.show_game_over()
+	music.stop()
+	son.play_sound(son.SOUND.DEATH)
+	await son.finished
+	son.play_sound(son.SOUND.MENU)
+	await son.finished
+	if not retrying:
+		son.play_sound(son.SOUND.MENU)
+func _on_player_projectile_fired(_projectile) -> void:
+	son.play_sound(son.SOUND.FIRE)
 func _ready() -> void:
 	score=0
 	spawn_timer.wait_time = MAX_SPEED_TIMER
+	player.projectile_fired.connect(_on_player_projectile_fired)
+	son.play_sound(son.SOUND.START)
+	music.play()
+	music.stream.loop =false
 	player.died.connect(_on_player_died)
+	hud.retry_requested.connect(_on_retry_requested)
 func spawn_asteroid_on_border():
 	var screen_senter = screen_size/2.0
 	var angle = deg_to_rad(randf_range(0.0,360.0))
