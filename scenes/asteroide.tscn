@@ -1,7 +1,37 @@
-[gd_scene load_steps=4 format=3 uid="uid://l8r7p26iahqy"]
+[gd_scene load_steps=13 format=3 uid="uid://l8r7p26iahqy"]
 
 [ext_resource type="Script" uid="uid://bhb75s4xcu5vy" path="res://script/asteroide.gd" id="1_c5aeb"]
 [ext_resource type="Texture2D" uid="uid://bysyvk76icnwe" path="res://assets/AsteroidBig.png" id="1_yvfkn"]
+[ext_resource type="Script" uid="uid://i2t0ar4uchea" path="res://ressources/asteroidSize/asteroidSize.gd" id="2_6t3r5"]
+[ext_resource type="Texture2D" uid="uid://mkh8flm5j3n3" path="res://assets/AsteroidSmall.png" id="3_16vfh"]
+[ext_resource type="Texture2D" uid="uid://bqgtkd1dkhh46" path="res://assets/AsteroidMedium.png" id="4_16vfh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6t3r5"]
+radius = 3.0
+
+[sub_resource type="Resource" id="Resource_m81rc"]
+script = ExtResource("2_6t3r5")
+texture = ExtResource("3_16vfh")
+colShape = SubResource("CircleShape2D_6t3r5")
+metadata/_custom_type_script = "uid://i2t0ar4uchea"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m81rc"]
+radius = 7.0
+
+[sub_resource type="Resource" id="Resource_fy6m8"]
+script = ExtResource("2_6t3r5")
+texture = ExtResource("4_16vfh")
+colShape = SubResource("CircleShape2D_m81rc")
+metadata/_custom_type_script = "uid://i2t0ar4uchea"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fy6m8"]
+radius = 14.0
+
+[sub_resource type="Resource" id="Resource_bsorb"]
+script = ExtResource("2_6t3r5")
+texture = ExtResource("1_yvfkn")
+colShape = SubResource("CircleShape2D_fy6m8")
+metadata/_custom_type_script = "uid://i2t0ar4uchea"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yvfkn"]
 radius = 15.033297
@@ -9,6 +39,7 @@ radius = 15.033297
 [node name="asteroide" type="Area2D"]
 collision_layer = 2
 script = ExtResource("1_c5aeb")
+asteroidSizeArray = Array[ExtResource("2_6t3r5")]([SubResource("Resource_m81rc"), SubResource("Resource_fy6m8"), SubResource("Resource_bsorb")])
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_yvfkn")
