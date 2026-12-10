@@ -19,6 +19,7 @@ enum SIZE {
 @export var asteroidSizeArray:Array[AsteroidSize]
 
 signal size_changed
+signal destroyed
 func update_size():
 	#if not size in range(asteroidSizeArray.size()):
 	#	push_error("The given size", str(size)," is not a valid size index ")
@@ -41,4 +42,5 @@ func _on_body_entered(body: Node2D) -> void:
 	if body is Player :
 		body.destroy()
 func destroy():
+	destroyed.emit()
 	queue_free()

@@ -29,8 +29,7 @@ func _ready() :
 """
 func _ready() -> void:
 	spawn_timer.wait_time = MAX_SPEED_TIMER
-	
-func spawnAsteroid():
+func spawn_asteroid_on_border():
 	var screen_senter = screen_size/2.0
 	var angle = deg_to_rad(randf_range(0.0,360.0))
 	var dir_to_point= Vector2.RIGHT.rotated(angle)
@@ -39,29 +38,35 @@ func spawnAsteroid():
 	var topLeft  = border_rect.global_position
 	var bottom_right = border_rect.global_position + border_rect.size
 	point = point.clamp(topLeft,bottom_right)
-	
-	var asteroid_instance = asteroidScene.instantiate()
-	asteroids_list.add_child(asteroid_instance)
-	
+		
 	var dir_to_center = point.direction_to(screen_senter)
 	
 	var dir_rotation = randfn(0.0,deg_to_rad(asteroid_direction_variance))
-	asteroid_instance.direction = dir_to_center.rotated(dir_rotation)
-	asteroid_instance.position =point
-	asteroid_instance.size = randi_range(0,Asteroid.SIZE.size()-1)
+	var asteroid_dir = dir_to_center.rotated(dir_rotation)
+	var asteroid_size = randi_range(0,Asteroid.SIZE.size()-1)
+	spawnAsteroid(point,asteroid_dir,asteroid_size)
+func spawnAsteroid(pos:Vector2,dir:Vector2,size:Asteroid.SIZE):
+	var asteroid_instance = asteroidScene.instantiate()
+	asteroids_list.add_child(asteroid_instance)
+	asteroid_instance.position =pos
+	asteroid_instance.direction = dir
+	asteroid_instance.size = size
 	
+	asteroid_instance.destroyed.connect(
+		on_asteroid_destroyed.bind(asteroid_instance))
 #func _input(event: InputEvent) -> void:
 #	if event.is_action_pressed("ui_accept"):
 #		spawnAsteroid()
 
-
+func on_asteroid_destroyed(asteroid:Asteroid):
+	pass
 
 var score = 0
 func _on_spawn_timer_timeout() -> void:
 	score_incremented.emit(score)
-	spawnAsteroid()
+	spawn_asteroid_on_border()
 	score += 1
 
-	if score % 30 == 0:
+	if score % 10 == 0:
 		spawn_timer.wait_time = maxf(spawn_timer.wait_time - 0.2, MIN_SPEED_TIMER)
 	
