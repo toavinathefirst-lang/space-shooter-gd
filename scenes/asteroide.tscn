@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://l8r7p26iahqy"]
+[gd_scene load_steps=12 format=3 uid="uid://l8r7p26iahqy"]
 
 [ext_resource type="Script" uid="uid://bhb75s4xcu5vy" path="res://script/asteroide.gd" id="1_c5aeb"]
 [ext_resource type="Texture2D" uid="uid://bysyvk76icnwe" path="res://assets/AsteroidBig.png" id="1_yvfkn"]
@@ -33,9 +33,6 @@ texture = ExtResource("1_yvfkn")
 colShape = SubResource("CircleShape2D_fy6m8")
 metadata/_custom_type_script = "uid://i2t0ar4uchea"
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_yvfkn"]
-radius = 15.033297
-
 [node name="asteroide" type="Area2D"]
 collision_layer = 2
 script = ExtResource("1_c5aeb")
@@ -45,6 +42,6 @@ asteroidSizeArray = Array[ExtResource("2_6t3r5")]([SubResource("Resource_m81rc")
 texture = ExtResource("1_yvfkn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("CircleShape2D_yvfkn")
+shape = SubResource("CircleShape2D_fy6m8")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

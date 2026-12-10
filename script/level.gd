@@ -38,6 +38,7 @@ func spawnAsteroid():
 	var dir_rotation = randfn(0.0,deg_to_rad(asteroid_direction_variance))
 	asteroid_instance.direction = dir_to_center.rotated(dir_rotation)
 	asteroid_instance.position =point
+	asteroid_instance.size = randi_range(0,Asteroid.SIZE.size()-1)
 	
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept"):
