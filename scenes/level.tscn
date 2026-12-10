@@ -1,18 +1,38 @@
-[gd_scene load_steps=4 format=3 uid="uid://dxpde68yrevov"]
+[gd_scene load_steps=5 format=3 uid="uid://dxpde68yrevov"]
 
 [ext_resource type="PackedScene" uid="uid://b035fodg8tfp7" path="res://scenes/player.tscn" id="1_2q6dc"]
-[ext_resource type="Script" uid="uid://cros81rdsm1c6" path="res://script/level.gd" id="1_w7c3h"]
+[ext_resource type="Script" uid="uid://dgdxjl7rb5pqj" path="res://script/level.gd" id="1_w7c3h"]
 [ext_resource type="PackedScene" uid="uid://l8r7p26iahqy" path="res://scenes/asteroide.tscn" id="3_w8frs"]
+[ext_resource type="Script" uid="uid://cros81rdsm1c6" path="res://script/projectileFactory.gd" id="4_mx8sn"]
 
 [node name="level" type="Node2D"]
+script = ExtResource("1_w7c3h")
+asteroidScene = ExtResource("3_w8frs")
 
 [node name="player" parent="." instance=ExtResource("1_2q6dc")]
 position = Vector2(226, 125)
 
 [node name="projectileFactory" type="Node2D" parent="."]
-script = ExtResource("1_w7c3h")
+script = ExtResource("4_mx8sn")
 
-[node name="asteroide" parent="." instance=ExtResource("3_w8frs")]
-position = Vector2(93, 95)
+[node name="border" type="CanvasLayer" parent="."]
+
+[node name="MarginContainer" type="MarginContainer" parent="border"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = -20
+theme_override_constants/margin_top = -20
+theme_override_constants/margin_right = -20
+theme_override_constants/margin_bottom = -20
+
+[node name="borderRect" type="ReferenceRect" parent="border/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="asteroidsList" type="Node2D" parent="."]
+unique_name_in_owner = true
 
 [connection signal="projectile_fired" from="player" to="projectileFactory" method="spawnProjectile"]

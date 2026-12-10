@@ -1,4 +1,44 @@
 extends Node2D
+class_name Level
+@export var asteroidScene:PackedScene
+@export var spawn_cercle_radius:float = 350.0
+@export var asteroid_direction_variance = 45.0
 
-func spawnProjectile(projectile) ->void: #ici dependance faible
-	add_child(projectile)
+@onready var border_rect = %borderRect
+@onready var asteroids_list: Node2D = %asteroidsList
+@onready var screen_size: Vector2 = get_viewport_rect().size
+"""
+var screen_width_setting = ProjectSettings.get_setting("display/window/size/viewport_width")
+var screen_height_setting = ProjectSettings.get_setting("display/window/size/viewport_height")
+
+var screen_size = Vector2(screen_width_setting,screen_height_setting)
+"""
+
+"""
+onready c est l equivalent de 
+var border_rect
+func _ready() :
+	border_rect = %borderRect
+"""
+func spawnAsteroid():
+	var screen_senter = screen_size/2.0
+	var angle = deg_to_rad(randf_range(0.0,360.0))
+	var dir_to_point= Vector2.RIGHT.rotated(angle)
+	var point = screen_senter + dir_to_point*spawn_cercle_radius
+	
+	var topLeft  = border_rect.global_position
+	var bottom_right = border_rect.global_position + border_rect.size
+	point = point.clamp(topLeft,bottom_right)
+	
+	var asteroid_instance = asteroidScene.instantiate()
+	asteroids_list.add_child(asteroid_instance)
+	
+	var dir_to_center = point.direction_to(screen_senter)
+	
+	var dir_rotation = randfn(0.0,deg_to_rad(asteroid_direction_variance))
+	asteroid_instance.direction = dir_to_center.rotated(dir_rotation)
+	asteroid_instance.position =point
+	
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_accept"):
+		spawnAsteroid()
