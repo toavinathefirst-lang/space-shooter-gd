@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://dxpde68yrevov"]
+[gd_scene load_steps=6 format=3 uid="uid://dxpde68yrevov"]
 
 [ext_resource type="PackedScene" uid="uid://b035fodg8tfp7" path="res://scenes/player.tscn" id="1_2q6dc"]
 [ext_resource type="Script" uid="uid://dgdxjl7rb5pqj" path="res://script/level.gd" id="1_w7c3h"]
 [ext_resource type="PackedScene" uid="uid://l8r7p26iahqy" path="res://scenes/asteroide.tscn" id="3_w8frs"]
 [ext_resource type="Script" uid="uid://cros81rdsm1c6" path="res://script/projectileFactory.gd" id="4_mx8sn"]
+[ext_resource type="PackedScene" uid="uid://cp1y2sbwwn1v7" path="res://scenes/hud.tscn" id="5_ppgk2"]
 
 [node name="level" type="Node2D"]
 script = ExtResource("1_w7c3h")
@@ -35,4 +36,12 @@ layout_mode = 2
 [node name="asteroidsList" type="Node2D" parent="."]
 unique_name_in_owner = true
 
+[node name="spawnTimer" type="Timer" parent="asteroidsList"]
+wait_time = 1.5
+autostart = true
+
+[node name="hud" parent="." instance=ExtResource("5_ppgk2")]
+
+[connection signal="score_incremented" from="." to="hud" method="_on_level_score_incremented"]
 [connection signal="projectile_fired" from="player" to="projectileFactory" method="spawnProjectile"]
+[connection signal="timeout" from="asteroidsList/spawnTimer" to="." method="_on_spawn_timer_timeout"]

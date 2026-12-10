@@ -6,7 +6,14 @@ class_name Level
 
 @onready var border_rect = %borderRect
 @onready var asteroids_list: Node2D = %asteroidsList
+@onready var spawn_timer: Timer = $asteroidsList/spawnTimer
+@onready var hud: Node = $hud
+
+signal score_incremented(score)
+
 @onready var screen_size: Vector2 = get_viewport_rect().size
+var  MIN_SPEED_TIMER = 0.1
+const MAX_SPEED_TIMER = 1.8
 """
 var screen_width_setting = ProjectSettings.get_setting("display/window/size/viewport_width")
 var screen_height_setting = ProjectSettings.get_setting("display/window/size/viewport_height")
@@ -20,6 +27,9 @@ var border_rect
 func _ready() :
 	border_rect = %borderRect
 """
+func _ready() -> void:
+	spawn_timer.wait_time = MAX_SPEED_TIMER
+	
 func spawnAsteroid():
 	var screen_senter = screen_size/2.0
 	var angle = deg_to_rad(randf_range(0.0,360.0))
@@ -40,6 +50,18 @@ func spawnAsteroid():
 	asteroid_instance.position =point
 	asteroid_instance.size = randi_range(0,Asteroid.SIZE.size()-1)
 	
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_accept"):
-		spawnAsteroid()
+#func _input(event: InputEvent) -> void:
+#	if event.is_action_pressed("ui_accept"):
+#		spawnAsteroid()
+
+
+
+var score = 0
+func _on_spawn_timer_timeout() -> void:
+	score_incremented.emit(score)
+	spawnAsteroid()
+	score += 1
+
+	if score % 30 == 0:
+		spawn_timer.wait_time = maxf(spawn_timer.wait_time - 0.2, MIN_SPEED_TIMER)
+	

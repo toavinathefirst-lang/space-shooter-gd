@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://cp1y2sbwwn1v7"]
+
+[ext_resource type="FontFile" uid="uid://31bgkjoowfhc" path="res://assets/Pixeled .ttf" id="1_ahhtf"]
+[ext_resource type="Script" uid="uid://bg4uf0n3k842g" path="res://script/hud.gd" id="1_oo0fn"]
+
+[node name="hud" type="Node"]
+script = ExtResource("1_oo0fn")
+
+[node name="scoreLabel" type="Label" parent="."]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 91.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_ahhtf")
+theme_override_font_sizes/font_size = 32
+text = "0"
