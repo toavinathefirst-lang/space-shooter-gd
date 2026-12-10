@@ -9,7 +9,7 @@ class_name Level
 @onready var spawn_timer: Timer = $asteroidsList/spawnTimer
 @onready var hud: HUD = $hud
 @onready var player: Player = $player
-@onready var music: AudioStreamPlayer = $music
+@onready var music: MusicManager = $music
 @onready var son: SoundManager = $son
 
 
@@ -121,3 +121,5 @@ func _on_spawn_timer_timeout() -> void:
 	score += 1
 	if score % 10 == 0:
 		spawn_timer.wait_time = maxf(spawn_timer.wait_time - 0.2, MIN_SPEED_TIMER)
+	music.set_score(score)
+	
