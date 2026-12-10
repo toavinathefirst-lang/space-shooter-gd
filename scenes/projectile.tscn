@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://b6tluypscggs2"]
+[gd_scene load_steps=9 format=3 uid="uid://b6tluypscggs2"]
 
 [ext_resource type="Texture2D" uid="uid://dbry26lf5oja1" path="res://assets/ProjectileSpriteSheet.png" id="1_c8fcr"]
 [ext_resource type="Script" uid="uid://b8ctom4qoxp8k" path="res://script/projectile.gd" id="1_q3m7n"]
@@ -39,7 +39,12 @@ animations = [{
 "speed": 15.0
 }]
 
-[node name="projectile" type="Node2D"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_q3m7n"]
+radius = 5.0
+
+[node name="projectile" type="Area2D"]
+collision_layer = 4
+collision_mask = 2
 script = ExtResource("1_q3m7n")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
@@ -48,3 +53,8 @@ position = Vector2(-4, 0)
 sprite_frames = SubResource("SpriteFrames_6aapk")
 autoplay = "default"
 frame_progress = 0.34034842
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_q3m7n")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
