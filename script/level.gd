@@ -47,7 +47,17 @@ func spawn_asteroid_on_border():
 	spawnAsteroid(point,asteroid_dir,asteroid_size)
 func spawnAsteroid(pos:Vector2,dir:Vector2,size:Asteroid.SIZE):
 	var asteroid_instance = asteroidScene.instantiate()
-	asteroids_list.add_child(asteroid_instance)
+	asteroids_list.add_child.call_deferred(asteroid_instance)
+	"""
+	E 0:00:11:663   level.gd:50 @ spawnAsteroid(): Can't change this state while flushing queries. Use call_deferred() or set_deferred() to change monitoring state instead.
+  <Erreur C++>  Condition "area->get_space() && flushing_queries" is true.
+  <Source C++>  modules/godot_physics_2d/godot_physics_server_2d.cpp:355 @ area_set_shape_disabled()
+  <Pile des appels>level.gd:50 @ spawnAsteroid()
+                level.gd:69 @ on_asteroid_destroyed()
+                asteroide.gd:45 @ destroy()
+                projectile.gd:13 @ _on_area_entered()
+
+	"""
 	asteroid_instance.position =pos
 	asteroid_instance.direction = dir
 	asteroid_instance.size = size
@@ -59,7 +69,15 @@ func spawnAsteroid(pos:Vector2,dir:Vector2,size:Asteroid.SIZE):
 #		spawnAsteroid()
 
 func on_asteroid_destroyed(asteroid:Asteroid):
-	pass
+	if asteroid.size >0:
+		var nb_spawn  = randf_range(2,3)
+		for i in range(nb_spawn):
+			var rot_deg =90.0 + randfn(0.0,deg_to_rad(asteroid_direction_variance))
+			var random_sign = [-1,1].pick_random()
+			var rot = deg_to_rad(rot_deg*random_sign)
+			var direction_explode = asteroid.direction.rotated(rot)
+			spawnAsteroid(asteroid.global_position,
+			direction_explode,asteroid.size-1)
 
 var score = 0
 func _on_spawn_timer_timeout() -> void:
